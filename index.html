@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>PetBVL - Cadastro e Agendamento</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🐾 PetBVL - Cadastro e Agendamento</h1>
+        <p id="dataHora"></p>
+    </header>
+
+    <main>
+        <form>
+
+            <!-- Dados do Cliente -->
+            <fieldset>
+                <legend>Dados do Cliente</legend>
+
+                <label for="nome">Nome:</label>
+                <input id="nome" type="text" name="nome" placeholder="Digite seu nome" required><br><br>
+
+                <label for="endereco">Endereço:</label>
+                <input id="endereco" type="text" name="endereco" placeholder="Rua, número..." required><br><br>
+
+                <label for="cpf">CPF:</label>
+                <input id="cpf" type="text" name="cpf" placeholder="000.000.000-00" required><br><br>
+
+                <label>Sexo:</label>
+                <input type="radio" name="sexo" value="masculino" required> Masculino
+                <input type="radio" name="sexo" value="feminino"> Feminino
+                <br><br>
+
+                <label for="telefone">Telefone:</label>
+                <input id="telefone" type="tel" name="telefone" placeholder="(00) 00000-0000" required><br><br>
+
+                <label for="email">E-mail:</label>
+                <input id="email" type="email" name="email" placeholder="email@exemplo.com" required><br><br>
+
+            </fieldset>
+
+            <br>
+
+            <!-- Dados do Pet -->
+            <fieldset>
+                <legend>Dados do Pet</legend>
+
+                <label for="pet_nome">Nome do Pet:</label>
+                <input id="pet_nome" type="text" name="pet_nome" required><br><br>
+
+                <label for="raca">Raça:</label>
+                <input id="raca" type="text" name="raca" required><br><br>
+
+                <label for="idade">Idade:</label>
+                <input id="idade" type="number" name="idade" min="0" required><br><br>
+
+                <label for="porte">Porte:</label>
+                <select id="porte" required>
+                    <option>Pequeno</option>
+                    <option>Médio</option>
+                    <option>Grande</option>
+                </select>
+
+            </fieldset>
+
+            <br>
+
+            <!-- Serviços -->
+            <fieldset>
+                <legend>Serviços</legend>
+
+                <input type="checkbox" name="servico" value="banho"> Banho<br>
+                <input type="checkbox" name="servico" value="tosa"> Tosa<br>
+                <input type="checkbox" name="servico" value="consulta"> Consulta<br>
+
+            </fieldset>
+
+            <br>
+
+            <!-- Agendamento -->
+            <fieldset>
+                <legend>Agendamento</legend>
+
+                <label>Método:</label>
+                <input type="radio" name="metodo" value="telebusca" required> Tele-busca
+                <input type="radio" name="metodo" value="entrega"> Entrega no local
+                <br><br>
+
+                <label for="data">Data:</label>
+                <input id="data" type="date" name="data" required><br><br>
+
+                <label for="hora">Horário:</label>
+                <input id="hora" type="time" name="hora" required><br><br>
+
+                <label for="obs">Observações:</label><br>
+                <textarea id="obs" rows="3" placeholder="Alguma informação importante..."></textarea>
+
+            </fieldset>
+
+            <br>
+
+            <button type="submit">Agendar</button>
+
+        </form>
+
+        <br>
+
+        <!-- Imagem -->
+        <section>
+            <h2>Imagem do Petshop</h2>
+            <img src="petBVL.jpg" alt="Petshop com cachorro sendo atendido por profissional" width="300">
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+function atualizarRelogio() {
+    const agora = new Date();
+    document.getElementById("dataHora").innerText =
+        "Data e hora: " + agora.toLocaleString();
+}
+
+setInterval(atualizarRelogio, 1000);
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    margin: 20px;
+}
+
+h1 {
+    text-align: center;
+}
+
+form {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+</body>
+</html>
